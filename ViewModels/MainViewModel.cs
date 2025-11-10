@@ -84,7 +84,8 @@ namespace StudentPerformanceApp.ViewModels
         [RelayCommand]
         private void AddFilter()
         {
-            FilterCriteria.Add(new FilterCriterion { AvailableAttributes = this.AvailableAttributes });
+            // We no longer need to pass the attributes collection here.
+            FilterCriteria.Add(new FilterCriterion());
         }
 
         [RelayCommand]
@@ -119,12 +120,19 @@ namespace StudentPerformanceApp.ViewModels
         [RelayCommand]
         private void ClearAll()
         {
-            FilterCriteria.Clear();
+            // 1. Clear the results
             Students.Clear();
-            if (!string.IsNullOrEmpty(_xmlContent))
-            {
-                ApplyFilter();
-            }
+
+            // 2. Clear the filter UI
+            FilterCriteria.Clear();
+
+            // 3. Reset the file paths and loaded content
+            XmlFilePath = string.Empty;
+            XsltFilePath = string.Empty;
+            _xmlContent = null; // This is important!
+
+            // 4. Clear the attributes that were loaded from the old file
+            AvailableAttributes.Clear();
         }
 
         [RelayCommand]

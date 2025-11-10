@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using System.Collections.ObjectModel;
 
 namespace StudentPerformanceApp.ViewModels
 {
+    // This class is now much simpler!
     public partial class FilterCriterion : ObservableObject
     {
         [ObservableProperty]
@@ -11,6 +11,6 @@ namespace StudentPerformanceApp.ViewModels
         [ObservableProperty]
         private string value;
 
-        public ObservableCollection<string> AvailableAttributes { get; set; }
+        // The AvailableAttributes property has been removed.
     }
 }

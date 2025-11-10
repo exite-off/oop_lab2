@@ -5,6 +5,7 @@
              xmlns:models="clr-namespace:StudentPerformanceApp.Models"
              xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
              x:Class="StudentPerformanceApp.MainPage"
+             x:Name="ThisPage"
              Title="Student Performance Analyzer">
 
     <ContentPage.BindingContext>
@@ -54,29 +55,34 @@
 
                         <Label Text="Filter by Attributes:" Margin="0,10,0,0" />
                         <CollectionView ItemsSource="{Binding FilterCriteria}">
+                            <!-- In MainPage.xaml, replace the existing ItemTemplate with this one -->
                             <CollectionView.ItemTemplate>
                                 <DataTemplate x:DataType="viewModels:FilterCriterion">
                                     <Grid ColumnDefinitions="*, Auto, Auto" ColumnSpacing="5" Margin="0,5,0,0">
+
+                                        <!-- THIS IS THE MAIN FIX -->
                                         <Picker Grid.Column="0"
-                                                ItemsSource="{Binding AvailableAttributes}"
+                                                Title="Attribute"
                                                 SelectedItem="{Binding SelectedAttribute}"
-                                                Title="Attribute">
-                                            <!-- ALSO CORRECTED THIS PICKER INSIDE THE LIST -->
+                                                ItemsSource="{Binding BindingContext.AvailableAttributes, Source={x:Reference ThisPage}}">
                                             <Picker.Behaviors>
                                                 <toolkit:EventToCommandBehavior
                                                     EventName="SelectedIndexChanged"
-                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=ApplyFilterCommand}" />
+                                                    Command="{Binding BindingContext.ApplyFilterCommand, Source={x:Reference ThisPage}}" />
                                             </Picker.Behaviors>
                                         </Picker>
+
                                         <Entry Grid.Column="1"
                                                Placeholder="Value..."
                                                Text="{Binding Value}"
                                                VerticalOptions="Center"
                                                Completed="Filter_Completed"/>
+
+                                        <!-- This binding is also updated for reliability -->
                                         <Button Grid.Column="2"
                                                 Text="-"
                                                 BackgroundColor="IndianRed"
-                                                Command="{Binding Source={RelativeSource AncestorType={x:Type viewModels:MainViewModel}}, Path=RemoveFilterCommand}"
+                                                Command="{Binding BindingContext.RemoveFilterCommand, Source={x:Reference ThisPage}}"
                                                 CommandParameter="{Binding .}"/>
                                     </Grid>
                                 </DataTemplate>
